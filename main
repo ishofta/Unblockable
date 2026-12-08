@@ -1,1 +1,24 @@
-uhhh idk
+import os
+import webbrowser
+
+
+# 1. Create a simple webpage
+html_content = """
+<html>
+<head><title>My Python Tab</title></head>
+<body>
+   <h1>Hello from Python!</h1>
+   <p>This is my Python output inside a Chrome tab.</p>
+</body>
+</html>
+"""
+
+
+# 2. Save it as an HTML file
+file_path = os.path.abspath("page.html")
+with open(file_path, "w") as file:
+   file.write(html_content)
+
+
+# 3. Open it in a new browser tab
+webbrowser.open_new_tab("file://" + file_path)
